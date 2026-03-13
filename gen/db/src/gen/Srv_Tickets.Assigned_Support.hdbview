@@ -1,0 +1,8 @@
+VIEW Srv_Tickets_Assigned_Support AS SELECT
+  Assigned_Support_0.guid,
+  Assigned_Support_0.wfInstance,
+  Assigned_Support_0.ticketType,
+  Assigned_Support_0.requester,
+  Assigned_Support_0.HR,
+  Assigned_Support_0.supportUser
+FROM app_tickets_Assigned_Support AS Assigned_Support_0

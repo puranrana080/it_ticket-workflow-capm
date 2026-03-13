@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="Srv_Tickets" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Employees" EntityType="Srv_Tickets.Employees"/>
+        <EntitySet Name="IT_Tickets" EntityType="Srv_Tickets.IT_Tickets"/>
+        <EntitySet Name="Assigned_Support" EntityType="Srv_Tickets.Assigned_Support"/>
+      </EntityContainer>
+      <EntityType Name="Employees">
+        <Key>
+          <PropertyRef Name="Employee_ID"/>
+        </Key>
+        <Property Name="Employee_ID" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="First_Name" Type="Edm.String" MaxLength="20"/>
+        <Property Name="Last_Name" Type="Edm.String" MaxLength="20"/>
+        <Property Name="Full_Name" Type="Edm.String" MaxLength="50"/>
+        <Property Name="Email" Type="Edm.String" MaxLength="60"/>
+        <Property Name="Designation" Type="Edm.String" MaxLength="50"/>
+      </EntityType>
+      <EntityType Name="IT_Tickets">
+        <Key>
+          <PropertyRef Name="Ticket_ID"/>
+        </Key>
+        <Property Name="Ticket_ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Ticket_Type" Type="Edm.String" MaxLength="100"/>
+        <Property Name="HR" Type="Edm.String" MaxLength="10"/>
+        <Property Name="HR_Name" Type="Edm.String" MaxLength="50"/>
+        <Property Name="Support_User" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SupportUser_Name" Type="Edm.String" MaxLength="100"/>
+      </EntityType>
+      <EntityType Name="Assigned_Support">
+        <Key>
+          <PropertyRef Name="guid"/>
+        </Key>
+        <Property Name="guid" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="wfInstance" Type="Edm.String" MaxLength="64"/>
+        <Property Name="ticketType" Type="Edm.String" MaxLength="100"/>
+        <Property Name="requester" Type="Edm.String" MaxLength="10"/>
+        <Property Name="HR" Type="Edm.String" MaxLength="10"/>
+        <Property Name="supportUser" Type="Edm.String" MaxLength="10"/>
+      </EntityType>
+      <Annotations Target="Srv_Tickets.Employees/Full_Name">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="Srv_Tickets.IT_Tickets/Ticket_ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="Srv_Tickets.IT_Tickets/HR_Name">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="Srv_Tickets.IT_Tickets/SupportUser_Name">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="Srv_Tickets.Assigned_Support/guid">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,94 @@
+{
+    "id": "supportuserform",
+    "schemaVersion": "1.1.0",
+    "name": "SupportUserForm",
+    "revision": "1",
+    "type": "task",
+    "readOnly": false,
+    "content": [
+        {
+            "id": "ticket_details",
+            "type": "section",
+            "title": "Ticket Details",
+            "content": [
+                {
+                    "id": "details",
+                    "type": "subsection",
+                    "title": "Details",
+                    "content": [
+                        {
+                            "id": "ticket_type",
+                            "type": "string",
+                            "label": "Requester",
+                            "readOnly": true,
+                            "value": "${context.requester}",
+                            "constraints": {
+                                "required": false
+                            }
+                        },
+                        {
+                            "id": "ticket_type_1",
+                            "type": "string",
+                            "label": "Ticket Type",
+                            "readOnly": true,
+                            "value": "${context.TicketType}",
+                            "constraints": {
+                                "required": false
+                            }
+                        },
+                        {
+                            "id": "description",
+                            "type": "string",
+                            "label": "Description",
+                            "readOnly": true,
+                            "value": "${context.Description}",
+                            "control": {
+                                "type": "TextArea",
+                                "properties": {
+                                    "height": "medium"
+                                }
+                            },
+                            "constraints": {
+                                "required": false
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "hr_details",
+            "type": "section",
+            "title": "HR Details",
+            "content": [
+                {
+                    "id": "hr_name",
+                    "type": "string",
+                    "label": "HR Name",
+                    "readOnly": true,
+                    "value": "${context.HR.fullname}",
+                    "constraints": {
+                        "required": false
+                    }
+                }
+            ]
+        }
+    ],
+    "decisions": [
+        {
+            "id": "approve",
+            "text": "Approve",
+            "decisionType": "positive"
+        },
+        {
+            "id": "reject",
+            "text": "Reject",
+            "decisionType": ""
+        },
+        {
+            "id": "reject_all",
+            "text": "Reject All",
+            "decisionType": ""
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+COLUMN TABLE app_tickets_Employees (
+  empID NVARCHAR(10) NOT NULL,
+  firstName NVARCHAR(20),
+  lastName NVARCHAR(20),
+  email NVARCHAR(60),
+  designation NVARCHAR(50),
+  isActive NVARCHAR(1),
+  PRIMARY KEY(empID)
+)

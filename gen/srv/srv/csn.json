@@ -1,0 +1,565 @@
+{
+  "namespace": "app.tickets",
+  "definitions": {
+    "app.tickets.flag": {
+      "kind": "type",
+      "type": "cds.String",
+      "length": 1
+    },
+    "app.tickets.Employees": {
+      "kind": "entity",
+      "elements": {
+        "empID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "firstName": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "lastName": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "email": {
+          "type": "cds.String",
+          "length": 60
+        },
+        "designation": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "isActive": {
+          "type": "app.tickets.flag",
+          "length": 1
+        }
+      }
+    },
+    "app.tickets.IT_Tickets": {
+      "kind": "entity",
+      "elements": {
+        "ticketID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "type": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "HR": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "supportUser": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "isActive": {
+          "type": "app.tickets.flag",
+          "length": 1
+        }
+      }
+    },
+    "app.tickets.Assigned_Support": {
+      "kind": "entity",
+      "elements": {
+        "guid": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "wfInstance": {
+          "type": "cds.String",
+          "length": 64
+        },
+        "ticketType": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "requester": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "HR": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "supportUser": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "app.tickets.V_Employees": {
+      "kind": "entity",
+      "query": {
+        "SELECT": {
+          "from": {
+            "ref": [
+              "app.tickets.Employees"
+            ]
+          },
+          "columns": [
+            {
+              "key": true,
+              "ref": [
+                "empID"
+              ],
+              "as": "Employee_ID"
+            },
+            {
+              "ref": [
+                "firstName"
+              ],
+              "as": "First_Name"
+            },
+            {
+              "ref": [
+                "lastName"
+              ],
+              "as": "Last_Name"
+            },
+            {
+              "xpr": [
+                {
+                  "ref": [
+                    "firstName"
+                  ]
+                },
+                "||",
+                {
+                  "val": " "
+                },
+                "||",
+                {
+                  "ref": [
+                    "lastName"
+                  ]
+                }
+              ],
+              "as": "Full_Name",
+              "cast": {
+                "type": "cds.String",
+                "length": 50
+              }
+            },
+            {
+              "ref": [
+                "email"
+              ],
+              "as": "Email"
+            },
+            {
+              "ref": [
+                "designation"
+              ],
+              "as": "Designation"
+            }
+          ],
+          "where": [
+            {
+              "ref": [
+                "isActive"
+              ]
+            },
+            "=",
+            {
+              "val": "X"
+            }
+          ]
+        }
+      },
+      "elements": {
+        "Employee_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "First_Name": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "Last_Name": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "Full_Name": {
+          "@Core.Computed": true,
+          "type": "cds.String",
+          "length": 50,
+          "$calc": {
+            "xpr": [
+              {
+                "ref": [
+                  "First_Name"
+                ]
+              },
+              "||",
+              {
+                "val": " "
+              },
+              "||",
+              {
+                "ref": [
+                  "Last_Name"
+                ]
+              }
+            ]
+          }
+        },
+        "Email": {
+          "type": "cds.String",
+          "length": 60
+        },
+        "Designation": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
+    "app.tickets.V_IT_Tickets": {
+      "kind": "entity",
+      "query": {
+        "SELECT": {
+          "from": {
+            "ref": [
+              "app.tickets.IT_Tickets"
+            ],
+            "as": "ticket"
+          },
+          "columns": [
+            {
+              "key": true,
+              "ref": [
+                "ticket",
+                "ticketID"
+              ],
+              "as": "Ticket_ID"
+            },
+            {
+              "ref": [
+                "ticket",
+                "type"
+              ],
+              "as": "Ticket_Type"
+            },
+            {
+              "ref": [
+                "ticket",
+                "HR"
+              ],
+              "as": "HR"
+            },
+            {
+              "SELECT": {
+                "from": {
+                  "ref": [
+                    "app.tickets.V_Employees"
+                  ]
+                },
+                "columns": [
+                  {
+                    "ref": [
+                      "Full_Name"
+                    ]
+                  }
+                ],
+                "where": [
+                  {
+                    "ref": [
+                      "Employee_ID"
+                    ]
+                  },
+                  "=",
+                  {
+                    "ref": [
+                      "ticket",
+                      "HR"
+                    ]
+                  }
+                ]
+              },
+              "as": "HR_Name",
+              "cast": {
+                "type": "cds.String",
+                "length": 50
+              }
+            },
+            {
+              "ref": [
+                "ticket",
+                "supportUser"
+              ],
+              "as": "Support_User"
+            },
+            {
+              "SELECT": {
+                "from": {
+                  "ref": [
+                    "app.tickets.V_Employees"
+                  ]
+                },
+                "columns": [
+                  {
+                    "ref": [
+                      "Full_Name"
+                    ]
+                  }
+                ],
+                "where": [
+                  {
+                    "ref": [
+                      "Employee_ID"
+                    ]
+                  },
+                  "=",
+                  {
+                    "ref": [
+                      "ticket",
+                      "supportUser"
+                    ]
+                  }
+                ]
+              },
+              "as": "SupportUser_Name",
+              "cast": {
+                "type": "cds.String",
+                "length": 100
+              }
+            }
+          ],
+          "where": [
+            {
+              "ref": [
+                "isActive"
+              ]
+            },
+            "=",
+            {
+              "val": "X"
+            }
+          ]
+        }
+      },
+      "elements": {
+        "Ticket_ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "Ticket_Type": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "HR": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "HR_Name": {
+          "@Core.Computed": true,
+          "type": "cds.String",
+          "length": 50,
+          "$calc": true
+        },
+        "Support_User": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "SupportUser_Name": {
+          "@Core.Computed": true,
+          "type": "cds.String",
+          "length": 100,
+          "$calc": true
+        }
+      }
+    },
+    "Srv_Tickets": {
+      "@source": "srv/tickets_srv.cds",
+      "kind": "service"
+    },
+    "Srv_Tickets.Employees": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "app.tickets.V_Employees"
+          ]
+        }
+      },
+      "elements": {
+        "Employee_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "First_Name": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "Last_Name": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "Full_Name": {
+          "@Core.Computed": true,
+          "type": "cds.String",
+          "length": 50,
+          "$calc": {
+            "xpr": [
+              {
+                "ref": [
+                  "First_Name"
+                ]
+              },
+              "||",
+              {
+                "val": " "
+              },
+              "||",
+              {
+                "ref": [
+                  "Last_Name"
+                ]
+              }
+            ]
+          }
+        },
+        "Email": {
+          "type": "cds.String",
+          "length": 60
+        },
+        "Designation": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
+    "Srv_Tickets.IT_Tickets": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "app.tickets.V_IT_Tickets"
+          ]
+        }
+      },
+      "elements": {
+        "Ticket_ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "Ticket_Type": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "HR": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "HR_Name": {
+          "@Core.Computed": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "Support_User": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "SupportUser_Name": {
+          "@Core.Computed": true,
+          "type": "cds.String",
+          "length": 100
+        }
+      }
+    },
+    "Srv_Tickets.Assigned_Support": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "app.tickets.Assigned_Support"
+          ]
+        }
+      },
+      "elements": {
+        "guid": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "wfInstance": {
+          "type": "cds.String",
+          "length": 64
+        },
+        "ticketType": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "requester": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "HR": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "supportUser": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.8.0",
+    "compilerCsnFlavor": "inferred",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}

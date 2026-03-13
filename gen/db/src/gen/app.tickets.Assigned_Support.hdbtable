@@ -1,0 +1,9 @@
+COLUMN TABLE app_tickets_Assigned_Support (
+  guid NVARCHAR(36) NOT NULL,
+  wfInstance NVARCHAR(64),
+  ticketType NVARCHAR(100),
+  requester NVARCHAR(10),
+  HR NVARCHAR(10),
+  supportUser NVARCHAR(10),
+  PRIMARY KEY(guid)
+)

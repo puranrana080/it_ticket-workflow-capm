@@ -1,0 +1,8 @@
+VIEW Srv_Tickets_Employees AS SELECT
+  V_Employees_0.Employee_ID,
+  V_Employees_0.First_Name,
+  V_Employees_0.Last_Name,
+  V_Employees_0.Full_Name,
+  V_Employees_0.Email,
+  V_Employees_0.Designation
+FROM app_tickets_V_Employees AS V_Employees_0

@@ -1,0 +1,8 @@
+VIEW Srv_Tickets_IT_Tickets AS SELECT
+  V_IT_Tickets_0.Ticket_ID,
+  V_IT_Tickets_0.Ticket_Type,
+  V_IT_Tickets_0.HR,
+  V_IT_Tickets_0.HR_Name,
+  V_IT_Tickets_0.Support_User,
+  V_IT_Tickets_0.SupportUser_Name
+FROM app_tickets_V_IT_Tickets AS V_IT_Tickets_0

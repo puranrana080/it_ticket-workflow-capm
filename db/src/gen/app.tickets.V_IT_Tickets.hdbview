@@ -1,0 +1,15 @@
+VIEW app_tickets_V_IT_Tickets AS SELECT
+  ticket_0.ticketID AS Ticket_ID,
+  ticket_0.type AS Ticket_Type,
+  ticket_0.HR AS HR,
+  (SELECT
+      V_Employees_1.Full_Name
+    FROM app_tickets_V_Employees AS V_Employees_1
+    WHERE V_Employees_1.Employee_ID = ticket_0.HR) AS HR_Name,
+  ticket_0.supportUser AS Support_User,
+  (SELECT
+      V_Employees_2.Full_Name
+    FROM app_tickets_V_Employees AS V_Employees_2
+    WHERE V_Employees_2.Employee_ID = ticket_0.supportUser) AS Support_User_Name
+FROM app_tickets_IT_Tickets AS ticket_0
+WHERE ticket_0.isActive = 'X'

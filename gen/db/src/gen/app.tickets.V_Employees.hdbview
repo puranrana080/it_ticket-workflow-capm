@@ -1,0 +1,9 @@
+VIEW app_tickets_V_Employees AS SELECT
+  Employees_0.empID AS Employee_ID,
+  Employees_0.firstName AS First_Name,
+  Employees_0.lastName AS Last_Name,
+  Employees_0.firstName || ' ' || Employees_0.lastName AS Full_Name,
+  Employees_0.email AS Email,
+  Employees_0.designation AS Designation
+FROM app_tickets_Employees AS Employees_0
+WHERE Employees_0.isActive = 'X'
