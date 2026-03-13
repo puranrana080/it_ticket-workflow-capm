@@ -3,3 +3,4 @@
 db/.env
 # auto generated wildcard
 .env
+node_modules
